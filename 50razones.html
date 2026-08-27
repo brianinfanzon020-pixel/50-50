@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>50 razones por las que te amo</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Newsreader:ital,wght@0,400;0,500;1,400;1,500&family=Work+Sans:wght@400;500;600&display=swap');
+
+:root{
+  --wine-dark:#341022;
+  --wine:#5c1f3c;
+  --blush:#f3d7cb;
+  --cream:#fbf1e6;
+  --gold:#d4a24c;
+  --gold-soft:#e6c583;
+  --rose:#e3897e;
+  --ink:#2a0f1c;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+html,body{
+  height:100%;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% -10%, var(--wine) 0%, transparent 60%),
+    var(--wine-dark);
+  font-family:'Work Sans',sans-serif;
+  color:var(--cream);
+  overflow-x:hidden;
+}
+
+body{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  padding:24px;
+}
+
+#ambient{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:0;
+}
+.floater{
+  position:absolute;
+  bottom:-40px;
+  opacity:0;
+  color:var(--rose);
+  font-size:14px;
+  animation:rise linear infinite;
+}
+@keyframes rise{
+  0%{opacity:0; transform:translateY(0) translateX(0) rotate(0deg);}
+  10%{opacity:.35;}
+  90%{opacity:.25;}
+  100%{opacity:0; transform:translateY(-110vh) translateX(var(--drift,20px)) rotate(20deg);}
+}
+
+#app{
+  position:relative;
+  z-index:1;
+  width:100%;
+  max-width:640px;
+}
+
+section{width:100%;}
+[hidden]{display:none !important;}
+
+#cover{
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:28px;
+  padding:40px 20px;
+}
+.eyebrow{
+  font-family:'Work Sans',sans-serif;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  font-size:11px;
+  color:var(--gold-soft);
+}
+#cover h1{
+  font-family:'Fraunces',serif;
+  font-weight:500;
+  font-style:italic;
+  font-size:clamp(2.4rem,8vw,3.6rem);
+  line-height:1.05;
+  color:var(--cream);
+}
+#cover h1 em{
+  font-style:italic;
+  color:var(--rose);
+}
+#cover p.sub{
+  font-family:'Newsreader',serif;
+  font-style:italic;
+  font-size:1.05rem;
+  color:var(--blush);
+  max-width:420px;
+  opacity:.9;
+}
+.btn{
+  font-family:'Work Sans',sans-serif;
+  font-weight:600;
+  font-size:.95rem;
+  letter-spacing:.02em;
+  color:var(--wine-dark);
+  background:linear-gradient(135deg,var(--gold-soft),var(--gold));
+  border:none;
+  padding:15px 34px;
+  border-radius:100px;
+  cursor:pointer;
+  box-shadow:0 8px 24px -8px rgba(212,162,76,.6);
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.btn:hover{transform:translateY(-2px); box-shadow:0 12px 28px -8px rgba(212,162,76,.75);}
+.btn:active{transform:translateY(0);}
+.btn:focus-visible, .navbtn:focus-visible, #restartBtn:focus-visible{
+  outline:2px solid var(--gold);
+  outline-offset:3px;
+}
+.btn.ghost{
+  background:transparent;
+  color:var(--blush);
+  border:1px solid rgba(251,241,230,.35);
+  box-shadow:none;
+}
+.btn.ghost:hover{border-color:var(--gold-soft); color:var(--gold-soft);}
+
+#reader{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:22px;
+}
+
+#heartWrap{
+  width:180px;
+  max-width:44vw;
+}
+#heartWrap svg{width:100%; height:auto; overflow:visible;}
+.heart-dot{
+  fill:var(--rose);
+  opacity:0;
+  transform-origin:center;
+  transition:opacity .5s ease, fill .5s ease;
+}
+.heart-dot.lit{opacity:1;}
+.heart-dot.lit.gold{fill:var(--gold);}
+
+#counter{
+  font-family:'Work Sans',sans-serif;
+  font-size:.8rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--gold-soft);
+  text-align:center;
+}
+#counter strong{color:var(--cream); font-weight:600;}
+
+.card{
+  width:100%;
+  min-height:200px;
+  background:linear-gradient(180deg,var(--cream),#f6e9da);
+  border-radius:18px;
+  padding:44px 38px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  position:relative;
+  box-shadow:0 20px 50px -20px rgba(0,0,0,.5), 0 1px 0 rgba(255,255,255,.4) inset;
+}
+.card::before{
+  content:'';
+  position:absolute;
+  top:16px; left:16px; right:16px; bottom:16px;
+  border:1px solid rgba(92,31,60,.15);
+  border-radius:10px;
+  pointer-events:none;
+}
+.card .num{
+  position:absolute;
+  top:14px; left:20px;
+  font-family:'Fraunces',serif;
+  font-size:.75rem;
+  color:var(--rose);
+  opacity:.6;
+}
+#reasonText{
+  font-family:'Newsreader',serif;
+  font-style:italic;
+  font-size:clamp(1.1rem,3.4vw,1.45rem);
+  line-height:1.5;
+  color:var(--ink);
+  transition:opacity .28s ease, transform .28s ease;
+}
+#reasonText.swap{opacity:0; transform:translateY(6px);}
+
+#nav{
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+.navbtn{
+  width:46px; height:46px;
+  border-radius:50%;
+  border:1px solid rgba(251,241,230,.3);
+  background:rgba(251,241,230,.06);
+  color:var(--cream);
+  font-size:1.1rem;
+  cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  transition:background .2s ease, transform .2s ease, opacity .2s ease;
+}
+.navbtn:hover:not(:disabled){background:rgba(251,241,230,.16); transform:scale(1.06);}
+.navbtn:disabled{opacity:.25; cursor:default;}
+
+#nextLabel{
+  font-family:'Work Sans',sans-serif;
+  font-weight:600;
+  font-size:.85rem;
+  letter-spacing:.04em;
+  color:var(--wine-dark);
+  background:var(--blush);
+  padding:13px 26px;
+  border-radius:100px;
+  border:none;
+  cursor:pointer;
+  transition:transform .2s ease, background .2s ease;
+}
+#nextLabel:hover{background:var(--cream); transform:translateY(-1px);}
+
+.hint{
+  font-family:'Work Sans',sans-serif;
+  font-size:.72rem;
+  color:rgba(251,241,230,.4);
+  letter-spacing:.05em;
+}
+
+#finale{
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:22px;
+  padding:20px;
+}
+#finale svg{width:220px; max-width:56vw;}
+#finale h2{
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  font-weight:500;
+  font-size:clamp(1.8rem,6vw,2.6rem);
+  color:var(--gold-soft);
+}
+#finale p{
+  font-family:'Newsreader',serif;
+  font-style:italic;
+  font-size:1.1rem;
+  max-width:440px;
+  color:var(--blush);
+  line-height:1.6;
+}
+
+@media (prefers-reduced-motion: reduce){
+  .floater{animation:none; display:none;}
+  #reasonText{transition:none;}
+}
+
+@media (max-width:480px){
+  .card{padding:34px 22px;}
+}
+</style>
+</head>
+<body>
+
+<div id="ambient"></div>
+
+<div id="app">
+
+  <section id="cover">
+    <span class="eyebrow">Para tu</span>
+    <h1>50 Razones<br>por las que <em>Te amo </em></h1>
+    <p class="sub">Una por una. Sin prisa.</p>
+    <button class="btn" id="startBtn">Abrir</button>
+  </section>
+
+  <section id="reader" hidden>
+    <div id="heartWrap"><svg id="heartSvg" viewBox="0 0 320 300"></svg></div>
+    <div id="counter">Razón <strong id="counterNum">1</strong> de 50</div>
+
+    <div class="card">
+      <span class="num" id="cardNum">01</span>
+      <p id="reasonText"></p>
+    </div>
+
+    <div id="nav">
+      <button class="navbtn" id="prevBtn" aria-label="Razón anterior">‹</button>
+      <button id="nextLabel">Siguiente razón</button>
+      <button class="navbtn" id="nextBtn" aria-label="Siguiente razón">›</button>
+    </div>
+    <span class="hint">si no funciona el click de las flechas llama</span>
+  </section>
+
+  <section id="finale" hidden>
+    <svg id="finaleHeart" viewBox="0 0 320 300"></svg>
+    <h2>come kaka.</h2>
+    <p id="finaleMsg">me falta programar el otro codigo poke no quiero que quede igual a este las otras 50. Por si aun no queda claro, te amo</p>
+    <button class="btn ghost" id="restartBtn">Leerlas otra vez</button>
+  </section>
+
+</div>
+
+<script>
+/* ============ CONFIGURA AQUÍ ============ */
+const NOMBRE = "Popo"; // como le dices de cariño, se usa en el mensaje final
+
+const reasons = [
+"Por la forma en la que respondes las preguntas abiertas.",
+"Por el brillo de tus ojos.",
+"Porque cada que estoy contigo no hay nada mejor que verte a los ojos.",
+"Por todas las formas en las que logras hacerme reír.",
+"Porque prestas atención en las cosas que me gustan.",
+"Por esa sonrisa tan bella que tienes.",
+"Por la manera en la que me insultas cada que puedes.",
+"Porque contigo logro ser quien soy sin miedo a lo que pueda pasar.",
+"Por los nervios que me haces sentir.",
+"Por lo hermosa que eres.",
+"Porque eres bien kaka.",
+"Porque a pesar de que no te bañes logras verte perfectamente guapa.",
+"Por la manera en la que te burlas de la gente sin culpa alguna.",
+"Porque jamás me canso de mirarte en los momentos que te disocias.",
+"Por el amor que le tienes a los gatitos.",
+"Por tus gustos extraños en la comida.",
+"Por el cómo suena tu risa.",
+"Por todos y cada uno de los lunares que te he visto.",
+"Por esas pestañas tan bonitas que cubren parte de tus hermosos ojos.",
+"Por el cómo brilla tu cabello.",
+"Por el cómo acomodas un mechón de tu pelo (comúnmente el lado izquierdo).",
+"Por los lindos detalles que has tenido conmigo.",
+"Porque con solo pensarte alegras mis peores momentos.",
+"Porque eres mi primer pensamiento en la mañana y el último en la noche.",
+"Porque mis pláticas sobre ti siempre son las mejores.",
+"Porque aún no sé qué quiero en mi vida, pero sé que te quiero a ti.",
+"Porque a pesar de lo malo en mi día a día puedo pensar en ti.",
+"Porque me suda hasta la cola de los nervios cuando estoy contigo.",
+"Por la forma en la que tu mirada se pierde cuando hablamos.",
+"Por el cómo, cuando te pregunto qué dijiste, me dices nada.",
+"Por la manera tan fría en la que luego hablas.",
+"Porque cada que conozco algo nuevo de ti no paro de enamorarme más.",
+"Porque elegirte día con día es lo mejor que me pudo haber pasado en mucho tiempo.",
+"Por la manera en la que ríes con la boca cerrada y luego sueltas tu carcajada.",
+"Por lo bonita que es tu sonrisa.",
+"Por la forma perfecta de tus labios.",
+"Por todos los juegos que hemos descubierto contigo.",
+"Por los momentos de risas que hemos pasado juntos, y espero que haya más a futuro.",
+"Por todos los detalles tan lindos que has tenido conmigo.",
+"Por la manera en la que copias muchas de las cosas que digo (copiona).",
+"Todavía no te perdono lo de las ovejas, eh.",
+"Por cómo todo te da pena.",
+"Por el cómo reaccionas en muchas situaciones.",
+"Por tu miedo a muchos bichos.",
+"Por la forma en la que te asustas.",
+"Por el cómo me metes el dedo en la cola 💔",
+"Por la forma en la que cubres tu rostro cuando te quiero tomar una foto.",
+"Por tu manera tan singular de responder a muchas preguntas con respuestas fáciles.",
+"Porque gracias a ti he aprendido muchas cosas.",
+"Mira, hay muchas razones por las que te amo, te podría mandar las otras 50 por chat y así dejarlo, ndmas. El código solo me permite 52, y no voy a poner 52 porque se ve más kul el 50. Dame una semana en lo que termino el otro código y te lo mando, jeje. Sabes que te amo y que por ti haría cualquier cosa. Gracias por estos dos mesesotes de novios. Queda pendiente tu regalo en la siguiente salida. Te amo, guapa 🩶"
+];
+
+/* ============ ESTADO ============ */
+let idx = 0;
+const total = reasons.length;
+
+const cover = document.getElementById('cover');
+const reader = document.getElementById('reader');
+const finale = document.getElementById('finale');
+const reasonText = document.getElementById('reasonText');
+const counterNum = document.getElementById('counterNum');
+const cardNum = document.getElementById('cardNum');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+const nextLabel = document.getElementById('nextLabel');
+
+function heartPoints(n){
+  const pts = [];
+  for(let i=0;i<n;i++){
+    const t = (i/n) * Math.PI * 2;
+    const x = 16*Math.pow(Math.sin(t),3);
+    const y = 13*Math.cos(t) - 5*Math.cos(2*t) - 2*Math.cos(3*t) - Math.cos(4*t);
+    pts.push({x, y});
+  }
+  return pts;
+}
+function buildHeartSVG(svgEl, n){
+  const pts = heartPoints(n);
+  const scale = 11;
+  const cx = 160, cy = 148;
+  svgEl.innerHTML = '';
+  pts.forEach((p, i) => {
+    const cxp = cx + p.x*scale;
+    const cyp = cy - p.y*scale;
+    const c = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    c.setAttribute('cx', cxp.toFixed(2));
+    c.setAttribute('cy', cyp.toFixed(2));
+    c.setAttribute('r', 4.2);
+    c.classList.add('heart-dot');
+    c.dataset.index = i;
+    svgEl.appendChild(c);
+  });
+}
+
+const heartSvg = document.getElementById('heartSvg');
+buildHeartSVG(heartSvg, total);
+
+function updateHeart(){
+  const dots = heartSvg.querySelectorAll('.heart-dot');
+  dots.forEach((d,i) => {
+    if(i <= idx){ d.classList.add('lit'); } else { d.classList.remove('lit'); }
+  });
+}
+
+function render(){
+  reasonText.classList.add('swap');
+  setTimeout(() => {
+    reasonText.textContent = reasons[idx];
+    counterNum.textContent = idx+1;
+    cardNum.textContent = String(idx+1).padStart(2,'0');
+    reasonText.classList.remove('swap');
+  }, 140);
+  prevBtn.disabled = idx === 0;
+  nextLabel.textContent = idx === total-1 ? 'Ver el final' : 'Siguiente razón';
+  updateHeart();
+}
+
+function next(){
+  if(idx < total-1){
+    idx++;
+    render();
+  } else {
+    showFinale();
+  }
+}
+function prev(){
+  if(idx > 0){
+    idx--;
+    render();
+  }
+}
+
+function showFinale(){
+  reader.hidden = true;
+  finale.hidden = false;
+  finale.querySelector('#finaleMsg').textContent =
+    `me falta programar el otro codigo poke no quiero que quede igual a este las otras 50. Por si aun no queda claro, te amo.`;
+  const fsvg = document.getElementById('finaleHeart');
+  buildHeartSVG(fsvg, total);
+  const dots = fsvg.querySelectorAll('.heart-dot');
+  dots.forEach((d,i) => {
+    setTimeout(() => { d.classList.add('lit','gold'); }, i*9);
+  });
+}
+
+document.getElementById('startBtn').addEventListener('click', () => {
+  cover.hidden = true;
+  reader.hidden = false;
+  render();
+});
+document.getElementById('restartBtn').addEventListener('click', () => {
+  idx = 0;
+  finale.hidden = true;
+  reader.hidden = false;
+  render();
+});
+nextBtn.addEventListener('click', next);
+prevBtn.addEventListener('click', prev);
+nextLabel.addEventListener('click', next);
+
+document.addEventListener('keydown', (e) => {
+  if(reader.hidden) return;
+  if(e.key === 'ArrowRight') next();
+  if(e.key === 'ArrowLeft') prev();
+});
+
+let touchX = null;
+document.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; });
+document.addEventListener('touchend', e => {
+  if(touchX === null) return;
+  const dx = e.changedTouches[0].clientX - touchX;
+  if(Math.abs(dx) > 50){
+    if(dx < 0) next(); else prev();
+  }
+  touchX = null;
+});
+
+const ambient = document.getElementById('ambient');
+const symbols = ['♥','♡'];
+for(let i=0;i<14;i++){
+  const s = document.createElement('span');
+  s.className = 'floater';
+  s.textContent = symbols[Math.random() > 0.6 ? 1 : 0];
+  s.style.left = Math.random()*100 + 'vw';
+  s.style.fontSize = (10 + Math.random()*14) + 'px';
+  s.style.setProperty('--drift', (Math.random()*80-40) + 'px');
+  s.style.animationDuration = (10 + Math.random()*10) + 's';
+  s.style.animationDelay = (Math.random()*10) + 's';
+  ambient.appendChild(s);
+}
+</script>
+</body>
+</html>
